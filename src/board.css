@@ -1,0 +1,36 @@
+/* The ranking uses the same framed visual language as the entrance notice. */
+:root{--board:#191a1c;--board-rail:#222326;--board-ink:#e5e0d5;--board-border:#75633f;--board-faint:#48412f;--board-gold:#d6b46f}
+:root[data-theme=light]{--board:#fffefa;--board-rail:#f3efe5;--board-ink:#28251e;--board-border:#b89a62;--board-faint:#d9c9a9;--board-gold:#9b722e}
+body{background:var(--bg)}
+.rank-shell{position:relative;max-width:1030px;margin:40px auto 50px;padding:0 0 34px;background:var(--board);border:1px solid var(--board-border);border-radius:8px;box-shadow:0 0 0 5px #b18b4012,0 24px 70px #0003;overflow:visible}
+.rank-shell:before{content:"";display:block;height:5px;border-radius:7px 7px 0 0;background:repeating-linear-gradient(120deg,#c5a15e 0,#c5a15e 18px,#3c3426 18px,#3c3426 34px)}
+:root[data-theme=light] .rank-shell:before{background:repeating-linear-gradient(120deg,#b99555 0,#b99555 18px,#eee4d1 18px,#eee4d1 34px)}
+.board-top{display:flex;justify-content:space-between;gap:12px;padding:16px 30px;color:var(--board-gold);background:var(--board-rail);border-bottom:1px solid var(--board-faint);font-size:11px;font-weight:800;letter-spacing:.1em}
+.board-top span:first-child{display:flex;align-items:center;gap:9px}.board-top span:last-child{color:var(--muted)}
+.rank-shell .hero{position:relative;display:block;margin:0 30px;padding:38px 0 34px;border-bottom:1px solid var(--board-faint)}
+.rank-shell .hero>div{padding-left:20px;border-left:3px solid var(--board-gold)}
+.rank-shell .hero .eyebrow{color:var(--board-gold)}
+.rank-shell .hero h1{color:var(--board-ink);font-size:clamp(42px,6vw,64px);font-weight:800;margin:12px 0 16px}
+.rank-shell .hero p{color:var(--muted);max-width:550px}
+.rank-shell .hero-count{position:absolute;right:0;bottom:35px;color:var(--board-gold);font-weight:700}
+.rank-shell .podium-section{position:relative;margin:0 30px;padding:62px 24px 34px;border-bottom:1px solid var(--board-faint)}
+.rank-shell .podium-section:before{content:"TOP THREE";position:absolute;top:23px;left:0;color:var(--board-gold);font-size:11px;font-weight:800;letter-spacing:.12em}
+.rank-shell .podium{min-height:300px}
+.rank-shell .podium-medal{filter:drop-shadow(0 0 6px #d6b46f32)}
+.rank-shell .podium-person .rank-card{border:1px solid var(--board-faint);border-top:3px solid var(--board-gold);background:var(--board-rail);color:var(--board-ink);border-radius:7px;box-shadow:none}
+.rank-shell .place-2 .rank-card{border-top-color:#b9c1c2}.rank-shell .place-3 .rank-card{border-top-color:#b98469}
+.rank-shell .list-section{max-width:none;margin:30px 30px 0}
+.rank-shell .list-heading{min-height:78px;align-items:center;padding:14px 20px;margin:0;background:var(--board-rail);border:1px solid var(--board-faint);border-radius:7px 7px 0 0}
+.rank-shell .list-heading .eyebrow{color:var(--board-gold);margin-bottom:5px}
+.rank-shell .list-heading h2{color:var(--board-ink);font-size:23px}
+.rank-shell .list-heading>span{color:var(--muted)}
+.rank-shell .rank-list{gap:0;border-left:1px solid var(--board-faint);border-right:1px solid var(--board-faint);border-bottom:1px solid var(--board-faint);border-radius:0 0 7px 7px;overflow:visible}
+.rank-shell .rank-list .rank-card{min-height:57px;border:0;border-bottom:1px solid var(--board-faint);border-radius:0;background:var(--board);color:var(--board-ink);padding:8px 18px}
+.rank-shell .rank-list .rank-card:last-child{border-bottom:0;border-radius:0 0 7px 7px}
+.rank-shell .rank-list .rank-card:hover{background:var(--board-rail)}
+.rank-shell .rank-number{color:var(--board-gold);font-weight:700}
+.rank-shell .search-box{margin:12px 0;background:var(--board-rail);border-color:var(--board-faint)}
+.rank-shell .error{margin:20px 30px 0}
+.rank-shell .state{margin:28px 30px}
+.rank-shell .empty{border-color:var(--board-faint)}
+@media(max-width:700px){.rank-shell{margin:18px 12px 30px;padding-bottom:16px}.board-top{padding:13px 16px;font-size:10px}.board-top span:last-child{display:none}.rank-shell .hero{margin:0 16px;padding:31px 0 27px}.rank-shell .hero>div{padding-left:14px}.rank-shell .hero h1{font-size:42px}.rank-shell .podium-section{margin:0 16px;padding:60px 0 26px}.rank-shell .podium-section:before{top:24px}.rank-shell .podium{min-height:250px}.rank-shell .list-section{margin:22px 16px 0}.rank-shell .list-heading{padding:12px 13px}.rank-shell .list-heading h2{font-size:20px}.rank-shell .rank-list .rank-card{padding:7px 10px}.rank-shell .error{margin:15px 16px 0}.rank-shell .state{margin:20px 16px}}
