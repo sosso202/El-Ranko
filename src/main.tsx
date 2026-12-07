@@ -31,7 +31,7 @@ function RankCard({ person, rank, onRemove, onMove }: { person: Person; rank: nu
   </div>;
 }
 
-function App() {
+function App({ onLeave }: { onLeave: () => void }) {
   const [accepted, setAccepted] = useState(false);
   const [people, setPeople] = useState<Person[]>([]);
   const [loading, setLoading] = useState(true);
@@ -61,7 +61,7 @@ function App() {
   const podium = [people[1], people[0], people[2]];
   const visible = people.slice(3).filter(p => p.name.toLocaleLowerCase().includes(query.toLocaleLowerCase()));
   return <>
-    {!accepted && <div className="warning-overlay"><section className="warning-card"><div className="warning-mark"><Crown size={26}/></div><p className="eyebrow">A quick note before you enter</p><h1>Before entering<br/><em>El Ranko</em></h1><p>This website was created purely for fun and entertainment. The rankings are subjective and are not intended to offend, disrespect or harm anyone.</p><p>If your name or someone else's name appears on this website and you do not want it to be included, you can remove it directly from the ranking.</p><p>Please be respectful and responsible when using this website.</p><button className="primary wide" onClick={() => setAccepted(true)}>I understand — Enter El Ranko</button><button className="leave" onClick={() => { window.location.href = 'about:blank'; }}>Leave website</button></section></div>}
+    {!accepted && <div className="warning-overlay"><section className="warning-card"><div className="warning-mark"><Crown size={26}/></div><p className="eyebrow">A quick note before you enter</p><h1>Before entering<br/><em>El Ranko</em></h1><p>This website was created purely for fun and entertainment. The rankings are subjective and are not intended to offend, disrespect or harm anyone.</p><p>If your name or someone else's name appears on this website and you do not want it to be included, you can remove it directly from the ranking.</p><p>Please be respectful and responsible when using this website.</p><button className="primary wide" onClick={() => setAccepted(true)}>I understand — Enter El Ranko</button><button className="leave" onClick={onLeave}>Leave website</button></section></div>}
     <div className={`site ${accepted ? 'entered' : ''}`} inert={!accepted}>
       <header><div className="header-inner"><div className="brand"><span className="brand-icon"><Crown size={19}/></span><strong>El Ranko<span className="brand-dot">.</span></strong></div><div className="header-actions"><span className="count"><b>{people.length}</b> names ranked</span><span className={`live ${online ? '' : 'offline'}`}>{online ? <Wifi size={15}/> : <WifiOff size={15}/>}<span>{online ? 'Live' : 'Offline'}</span></span><button className="header-icon" aria-label="Search names" onClick={() => setSearchOpen(!searchOpen)}><Search size={20}/></button><button className="header-icon" aria-label="Toggle theme" onClick={() => setDark(!dark)}>{dark ? <Sun size={20}/> : <Moon size={20}/>}</button><button className="primary add-button" onClick={() => setAddOpen(true)}><Plus size={18}/> <span>Add Name</span></button></div></div></header>
       <main><div className="hero"><div className="hero-kicker"><span/>THE PEOPLE'S RANKING<span/></div><h1>Everyone has a place.<br/><em>Where's yours?</em></h1><p>A live ranking shaped by everyone. Drag a name, change the order, make your mark.</p></div>
@@ -74,4 +74,11 @@ function App() {
   </>;
 }
 
-createRoot(document.getElementById('root')!).render(<React.StrictMode><App/></React.StrictMode>);
+function Gate() {
+  const [blocked, setBlocked] = useState(() => localStorage.getItem('el-ranko-left') === 'true');
+  const leave = () => { localStorage.setItem('el-ranko-left', 'true'); setBlocked(true); };
+  if (blocked) return <main className="blocked-screen"><div className="warning-mark"><Crown size={26}/></div><p className="eyebrow">EL RANKO</p><h1>You chose to leave.</h1><p>This browser can no longer enter the ranking.</p></main>;
+  return <App onLeave={leave}/>;
+}
+
+createRoot(document.getElementById('root')!).render(<React.StrictMode><Gate/></React.StrictMode>);

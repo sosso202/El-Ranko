@@ -16,4 +16,4 @@ To allow browser reads and Realtime, confirm the Supabase API and Realtime servi
 
 ## Notes
 
-The warning appears on every page load. Theme preference alone is stored locally. The ranking lives in Supabase. Without Supabase credentials, the page shows a connection message and cannot display or change the ranking.
+The warning appears on every page load for visitors who have not chosen to leave. Choosing **Leave website** stores a browser-local block and shows a blocked screen on future visits from that browser. The block can be bypassed by clearing site storage or using another browser or device; there are no user accounts to enforce a global ban. Theme preference is also stored locally. The ranking lives in Supabase. Without Supabase credentials, the page shows a connection message and cannot display or change the ranking.
